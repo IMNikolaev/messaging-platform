@@ -21,7 +21,6 @@ public class UserService {
 
     public UserResponse register(RegisterUserRequest request) {
 
-        // проверки уникальности
         userRepository.findByUsername(request.getUsername())
                 .ifPresent(u -> {
                     throw new AppException(
